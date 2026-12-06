@@ -513,7 +513,7 @@ function card(d){
   if(!d||!d.status||String(d.status).toLowerCase()==='none')return;
   var watch=String(d.status).toUpperCase()==='WATCH';
   var cur=d.currency==='USD'?' $':(d.currency?' '+esc(d.currency):'');
-  var p=watch?num(pick(d,['pct_24h','change_24h','chg_24h','pct'])):num(d.pct);
+  var p=watch?num(pick(d,['change_pct','pct_24h','change_24h','chg_24h','pct'])):num(d.pct);
   var price=pick(d,['now','price']);
   if(p==null&&num(price)==null)return;
   $('tkUpd').textContent=(d.price_time||d.updated)?'OPPDATERT '+hm(d.price_time||d.updated):'';
@@ -523,7 +523,7 @@ function card(d){
   var big=$('tkPct');
   if(p!=null){big.textContent=pc(p,2);big.className='big '+(p>=0?'up':'dn')}else{big.textContent='— %';big.className='big wait'}
   if(watch){
-    $('tkPx').textContent='kurs '+pr(price)+cur+(p!=null?' · siste 24 timer':'');
+    $('tkPx').textContent='kurs '+pr(price)+cur+(p!=null?' · '+(d.change_label||'siste 24 timer'):'');
     $('tkWatch').hidden=false;$('tkLv').hidden=true;$('tkScale').hidden=true;
   }else{
     $('tkWatch').hidden=true;$('tkLv').hidden=false;
