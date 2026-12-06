@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SCHIA PRIVÉ">
+  <title>SCHIA PRIVÉ – % (C: neon)</title>
+  <rect width="64" height="64" rx="10" fill="#050505"/>
+  <path d="M10 4h44M10 60h44" stroke="#C9A24B" stroke-width="1.5"/>
+  <line x1="44" y1="13" x2="20" y2="51" stroke="#39FF88" stroke-width="4" stroke-linecap="round"/>
+  <rect x="13" y="13" width="12" height="12" rx="2" fill="none" stroke="#F4F1EA" stroke-width="3" transform="rotate(45 19 19)"/>
+  <rect x="39" y="39" width="12" height="12" rx="2" fill="none" stroke="#F4F1EA" stroke-width="3" transform="rotate(45 45 45)"/>
+</svg>
