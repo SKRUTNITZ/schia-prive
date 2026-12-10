@@ -514,6 +514,9 @@ function get(path,ms){var c=window.AbortController?new AbortController():null;va
 get('plasser',4000).then(function(d){
   var taken=num(d.taken),limit=num(d.limit);
   if(taken==null||!limit)return;
+  // Counter starts at 28 taken; each paid member adds 1. Shown out of 50 until 50 is reached, then out of the real limit.
+  var shown=28+taken,of=shown<50?50:Math.max(limit,shown);
+  $('seatsTxt').innerHTML='Antall Medlemsplasser igjen <span>'+of+'/'+shown+' stk ledige.</span>';
   if(d.open===false){document.body.classList.add('full');document.querySelectorAll('.if-open,.acts').forEach(function(e){e.hidden=true});document.querySelectorAll('.if-full').forEach(function(e){e.hidden=false});$('venteliste').open=true;}
 }).catch(function(){});
 
