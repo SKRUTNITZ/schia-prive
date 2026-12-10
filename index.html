@@ -329,16 +329,17 @@ ol.news a:hover .nt{text-decoration:underline;text-decoration-thickness:1px;text
     <div class="side">
       <h2>Hvem står bak</h2>
       <div>
-        <p class="note" style="margin-top:0">Jeg heter Kristoffer Schia. Jeg trader signalene med egne penger, og jeg viser alle resultatene, også tapene. Hvert signal lagres med dato og klokkeslett.</p>
+        <p class="note" style="margin-top:0">Jeg heter Kristoffer Schia. Signalene kommer fra SCHIA-modellen, som jeg har bygget i Fjell Automasjon AS. Jeg følger signalene med egne penger, og på hvert signal ser du om jeg har gått inn selv. Alle resultater vises, også tapene. Hvert signal lagres med dato og klokkeslett.</p>
+        <p class="small own-stats" id="ownStats" hidden></p>
         <p class="small" style="margin-top:12px">Selskap: Fjell Automasjon AS · <a href="https://w2.brreg.no/enhet/sok/detalj.jsp?orgnr=931914170">org.nr 931 914 170 MVA</a> · Vestmarkveien 112, 1341 Slependen</p>
-        <p class="small" style="margin-top:8px">Interessekonflikt: Jeg kan ha posisjoner i instrumentene som signalene gjelder, før, under og etter at signalet publiseres. Det står på hvert signal.</p>
+        <p class="small" style="margin-top:8px">Interessekonflikt: Jeg kan ha posisjoner i instrumentene som signalene gjelder, før, under og etter at signalet publiseres. Når jeg har gått inn, eller latt være, står det på signalet.</p>
       </div>
     </div>
   </section>
 
   <section id="live">
     <h2>Akkurat nå i klubben</h2>
-    <p class="note">De åpne signalene på medlemssiden. Navn og nivåer er skjult for alle som ikke er medlem. Signalene lages av Kristoffer Schia, som selv er inne i handlene.</p>
+    <p class="note">De åpne signalene på medlemssiden. Navn og nivåer er skjult for alle som ikke er medlem. Signal fra SCHIA-modellen. Medlemmene ser på hvert signal om Kristoffer har gått inn selv.</p>
     <div class="feed">
       <div class="feed-h"><span id="feedTitle">SIGNALER</span><span id="feedTime"></span></div>
       <div class="fcols"><span>STATUS</span><span>INSTRUMENT</span><span>STAND</span><span>SL · TP1 · TP2 · TP3</span><span>R:R</span></div>
@@ -451,7 +452,7 @@ ol.news a:hover .nt{text-decoration:underline;text-decoration-thickness:1px;text
           <tr><td>Koble din AI (ChatGPT, Claude) til signalene</td><td class="no">–</td><td class="pro">Ja</td></tr>
           <tr><td>Oppsigelse</td><td>Når du vil</td><td class="pro">Når du vil</td></tr>
           <tr class="buy if-open"><td></td><td><a class="btn ghost" href="https://buy.stripe.com/00w7sF1xta1s7l9aUy6Zy0x">Bli PRIVÉ – 1 000 kr/mnd</a></td><td class="pro"><a class="btn solid" href="https://buy.stripe.com/7sY6oB6RN1uWfRF7Im6Zy0y">Bli PRO – 5 000 kr/mnd</a></td></tr>
-          <tr class="buy-note if-open"><td colspan="3">Sikker betaling med Stripe. Månedlig, si opp når du vil. Rett etter betalingen lager du brukernavn og passord, og live-siden åpner. 14 dagers angrerett.</td></tr>
+          <tr class="buy-note if-open"><td colspan="3">Sikker betaling med Stripe. Månedlig, si opp når du vil. Rett etter betalingen lager du brukernavn og passord, og live-siden åpner. 14 dagers angrerett og <a href="vilkar.html#garanti">pengene-tilbake-garanti</a>.</td></tr>
           <tr class="full-row if-full" hidden><td colspan="3">Klubben er full akkurat nå. <a href="#venteliste" data-wl>Sett deg på ventelisten</a>.</td></tr>
         </tbody>
       </table>
@@ -465,11 +466,12 @@ ol.news a:hover .nt{text-decoration:underline;text-decoration-thickness:1px;text
       <div class="faq">
         <details class="q"><summary>Hvordan får jeg signalene?</summary><p>Etter betaling lager du brukernavn og passord. Da ser du alle signaler live på medlemssiden, og du får varsel på e-post og mobil når et signal kommer, når TP nås og når du bør flytte SL.</p></details>
         <details class="q"><summary>Kan jeg si opp når som helst?</summary><p>Ja. Ingen binding. Du sier opp selv under «Min konto», og beholder tilgangen ut perioden du har betalt for.</p></details>
+        <details class="q"><summary>Hva om måneden ikke går i pluss?</summary><p>Da kan du få pengene tilbake. Vi legger sammen alle signalene som ble lukket i den måneden du betalte for, på en fast modellkonto (100 000 kr, 1 % risiko per signal). Ble resultatet ikke høyere enn prisen (1 000 kr for PRIVÉ, 5 000 kr for PRO), søker du under «Min konto» innen 14 dager og skriver kort hvorfor. Ble ingen signaler lukket, er det ingen refusjon, for da venter vi alle på signalene. Garantien gjelder prisen på medlemskapet, ikke tap i dine egne handler. <a href="vilkar.html#garanti">Vilkårene</a>.</p></details>
         <details class="q"><summary>Kan jeg angre kjøpet?</summary><p>Ja. Du har 14 dagers angrerett fra du betalte. Du betaler bare for dagene du har hatt tilgang, og får resten tilbake. Skriv til support@schiaprive.com eller bruk <a href="angreskjema.html">angreskjemaet</a>.</p></details>
         <details class="q"><summary>Hvilke markeder?</summary><p>Store, likvide aksjer på Oslo Børs og i USA, på dagsgrafen. Swing-handler som varer fra dager til uker.</p></details>
         <details class="q"><summary>Hvor mye kapital bør jeg ha?</summary><p>Alt i klubben regnes i %. Med 1 % risiko per handel bør kontoen være stor nok til at handlene gir mening for deg – mange starter fra rundt 100 000 kr. Akademiet viser hvordan du regner ut størrelsen.</p></details>
         <details class="q"><summary>Jeg er nybegynner. Passer dette?</summary><p>Ja, hvis du følger reglene. Les Akademiet før første handel, start smått, og sett alltid SL og TP.</p></details>
-        <details class="q"><summary>Handler du selv de samme signalene?</summary><p>Ja. Jeg kan ha posisjoner i de samme instrumentene som signalene gjelder, før, under og etter at de publiseres. Signalene publiseres til alle medlemmer samtidig.</p></details>
+        <details class="q"><summary>Handler du selv de samme signalene?</summary><p>Ja, nesten alltid. Når jeg har lagt inn ordren, markerer jeg det, og du får beskjed. Står jeg over et signal, står det også. Jeg kan ha posisjoner i de samme instrumentene før, under og etter at signalet publiseres. Signalene publiseres til alle medlemmer samtidig.</p></details>
         <details class="q"><summary>Lover dere gevinst?</summary><p>Nei. Ingen kan love det. Signalene viser hva jeg selv handler, med faste regler for risiko. Du kan tape penger.</p></details>
       </div>
     </div>
@@ -601,6 +603,7 @@ get('teaser',6000).then(function(d){
         '<span class="f-lv">Kun for medlemmer</span><span class="f-rr">'+esc(x.rr_badge)+'</span></div>';
     }).join('');
   }
+  var os=d.own_stats;if(os&&os.svart){$('ownStats').textContent='Kristoffer har gått inn i '+os.ja+' av '+os.svart+' signaler han har markert.';$('ownStats').hidden=false}
   var st=d.stats;if(st&&st.closed){$('recStats').textContent=st.closed+' lukket · '+st.won+' vunnet · '+st.lost+' tapt'+(st.sum_r!=null?' · sum '+(st.sum_r>=0?'+':'−')+f(st.sum_r,1)+'R':'')+' · siden 6. desember 2026';$('recStats').hidden=false}
   var h=d.history||[];if(!h.length)return;
   $('recBody').innerHTML=h.map(function(t){var v=num(t.pct)||0;return '<tr><td><b>'+esc(t.name)+'</b><br><small style="color:var(--mut)">'+esc(t.side)+' · '+esc(t.tf)+' · '+esc((t.closed||'').slice(0,10))+'</small></td><td class="mono">'+esc(t.rr_badge)+'</td><td>'+esc(t.result)+'</td><td class="mono '+(v>=0?'up':'dn')+'">'+pc(v)+'</td></tr>'}).join('');
