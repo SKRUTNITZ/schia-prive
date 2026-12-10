@@ -273,7 +273,7 @@ ol.news a:hover .nt{text-decoration:underline;text-decoration-thickness:1px;text
       <p class="over">Privat klubb for seriøs kapital</p>
       <h1>Alt handler<br>om <span class="pc">%</span>.</h1>
       <p class="lede">Signalene jeg selv trader: inngang, stop loss og TP1–TP3, alt i prosent. Alltid SL og TP, så du vet risikoen før du går inn.</p>
-      <div class="seats" id="seats" hidden><p id="seatsTxt"></p><i><b id="seatsBar"></b></i></div>
+      <div class="seats" id="seats"><p id="seatsTxt">Antall Medlemsplasser igjen <span>50/28 stk ledige.</span></p></div>
     </div>
 
     <div class="h-b">
@@ -514,9 +514,6 @@ function get(path,ms){var c=window.AbortController?new AbortController():null;va
 get('plasser',4000).then(function(d){
   var taken=num(d.taken),limit=num(d.limit);
   if(taken==null||!limit)return;
-  $('seatsTxt').innerHTML=esc(limit)+' plasser. <span>'+esc(Math.min(taken,limit))+' tatt.</span>';
-  $('seatsBar').style.width=Math.min(100,taken/limit*100)+'%';
-  $('seats').hidden=false;
   if(d.open===false){document.body.classList.add('full');document.querySelectorAll('.if-open,.acts').forEach(function(e){e.hidden=true});document.querySelectorAll('.if-full').forEach(function(e){e.hidden=false});$('venteliste').open=true;}
 }).catch(function(){});
 
