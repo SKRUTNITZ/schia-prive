@@ -361,13 +361,14 @@ ol.news a:hover .nt{color:var(--gold-l)}
 @media(max-width:859px){.top nav{font-size:13px;white-space:nowrap}.acts .btn,.close-acts .btn{width:100%}}
 @media(min-width:860px){.top nav .nl{display:inline}.top nav .ns{display:none}.seal-c{grid-template-columns:1fr 1fr auto;padding:38px 44px;gap:44px}.seal-c .btn{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.embl .sp{opacity:.7}.embl .sw{display:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="nuit" aria-hidden="true"></div>
 <div class="wrap">
   <div class="top">
-    <a class="brand" href="./"><img src="logo/logo-a-sltp.svg" alt="SCHIA PRIVÉ" width="28" height="28"><span class="wm">SCHIA PRIVÉ</span></a>
+    <a class="brand" href="./"><img src="logo/logo-a-sltp.svg" alt="" width="28" height="28"><span class="wm">SCHIA PRIVÉ</span></a>
     <nav><a href="rekord.html">Rekord</a><a class="nav-logg" href="logg.html">Forseglet logg</a><a href="https://live.schiaprive.com/login">Logg inn</a><a class="join if-open" href="#medlem">Bli medlem</a></nav>
   </div>
   <div class="bar" aria-hidden="true"><span class="st live">LIVE</span><span>OSLO <b id="ckO">--:--:--</b></span><span class="d">NEW YORK <b id="ckN">--:--</b></span><span class="sig" id="barSig" hidden></span><span class="r d">R:R 1:3 – 1:5 · MAKS 3X GIRING</span></div>
@@ -561,7 +562,7 @@ ol.news a:hover .nt{color:var(--gold-l)}
       <table class="pl">
         <colgroup><col class="f"><col><col class="pro"></colgroup>
         <thead><tr>
-          <th></th>
+          <th><span class="sr">Innhold</span></th>
           <th><div class="pn">PRIVÉ</div><div class="pp">1 000 kr<small>/ mnd inkl. mva</small></div><div class="pa">100 € · 100 $</div></th>
           <th class="pro"><div class="pn g">PRO</div><div class="pp">5 000 kr<small>/ mnd inkl. mva</small></div><div class="pa">500 € · 500 $</div></th>
         </tr></thead>
@@ -647,8 +648,8 @@ function get(path,ms){var c=window.AbortController?new AbortController():null;va
 get('logg',5000).then(function(j){var c=j.counts||{};var o=num(c.open),r=num(c.revealed);
   if(o!=null)$('sealOpen').textContent=o;if(r!=null)$('sealRev').textContent=r;}).catch(function(){});
 
-// Founder video: the slot stays hidden until media/kristoffer-30s.mp4 exists on the site.
-(function(){var src='media/kristoffer-30s.mp4',box=$('omVid');if(!box)return;
+// Founder video: the slot stays hidden until #omVid gets data-src="media/kristoffer-30s.mp4" (no request before that, so no 404).
+(function(){var box=$('omVid'),src=box&&box.getAttribute('data-src');if(!src)return;
   fetch(src,{method:'HEAD'}).then(function(r){if(!r.ok||!/video/.test(r.headers.get('content-type')||''))return;
     var v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=src;
     v.setAttribute('aria-label','Kristoffer Schia forteller om SCHIA PRIVÉ, 30 sekunder');
