@@ -343,6 +343,20 @@ ol.news a:hover .nt{color:var(--gold-l)}
   .close .mark{font-size:140px}
 }
 .wl-small{font-size:12px;color:var(--mut);margin-top:10px}.wl-small a{color:var(--ink2)}.buy-note td{font-size:12px;color:var(--mut);text-align:center;padding-top:10px}.buy-note a{color:var(--ink2)}.rec-stats{margin:10px 0 0;font-family:var(--mono)}.about .small a{color:var(--ink2)}
+/* Trust additions: free trial button, sealed log box, nav links, founder video slot */
+.top nav .nl{display:none}
+.close-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px}
+.close-acts[hidden]{display:none}
+.seal-c{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px;align-items:end;margin-top:34px;padding:28px 22px}
+.seal-n b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(52px,14vw,76px);line-height:1;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.seal-n span{display:block;margin-top:10px;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+.seal-c .btn{grid-column:1/-1}
+.vid{margin-top:26px;max-width:320px}
+.vid video{display:block;width:100%;height:auto;max-height:70vh;background:#000;border:1px solid var(--rule2);box-shadow:0 40px 120px -40px #000}
+.vid figcaption{margin-top:10px;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:559px){.wm{font-size:12px;letter-spacing:.2em}.brand{gap:9px}.top nav{gap:14px}}
+@media(max-width:859px){.top nav{font-size:13px;white-space:nowrap}.acts .btn,.close-acts .btn{width:100%}}
+@media(min-width:860px){.top nav .nl{display:inline}.top nav .ns{display:none}.seal-c{grid-template-columns:1fr 1fr auto;padding:38px 44px;gap:44px}.seal-c .btn{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.embl .sp{opacity:.7}.embl .sw{display:none}}
 </style>
 </head>
@@ -351,7 +365,7 @@ ol.news a:hover .nt{color:var(--gold-l)}
 <div class="wrap">
   <div class="top">
     <a class="brand" href="./"><img src="logo/logo-a-sltp.svg" alt="SCHIA PRIVÉ" width="28" height="28"><span class="wm">SCHIA PRIVÉ</span></a>
-    <nav><a href="https://live.schiaprive.com/login">Logg inn</a><a class="join if-open" href="#medlem">Bli medlem</a></nav>
+    <nav><a href="rekord.html">Rekord</a><a href="logg.html"><span class="nl">Forseglet logg</span><span class="ns">Logg</span></a><a href="https://live.schiaprive.com/login">Logg inn</a><a class="join if-open" href="#medlem">Bli medlem</a></nav>
   </div>
   <div class="bar" aria-hidden="true"><span class="st live">LIVE</span><span>OSLO <b id="ckO">--:--:--</b></span><span class="d">NEW YORK <b id="ckN">--:--</b></span><span class="sig" id="barSig" hidden></span><span class="r d">R:R 1:3 – 1:5 · MAKS 3X GIRING</span></div>
 
@@ -368,6 +382,7 @@ ol.news a:hover .nt{color:var(--gold-l)}
 
       <div class="acts">
         <a class="btn solid" href="#medlem">Se priser og bli medlem</a>
+        <a class="btn ghost trial" href="https://live.schiaprive.com/kode/GRATIS7">Prøv 7 dager gratis – uten kort</a>
         <span class="price-note">Fra 1 000 kr / mnd inkl. mva · ingen binding</span>
       </div>
       <p class="full-note if-full" hidden>Klubben er full (maks 100 medlemmer, så signalene kan følges).<span>Sett deg på ventelisten. Du betaler ikke før du får plass. PRIVÉ 1 000 kr / mnd · PRO 5 000 kr / mnd.</span></p>
@@ -421,7 +436,9 @@ ol.news a:hover .nt{color:var(--gold-l)}
 
   <section id="om" class="about">
     <div class="side">
-      <h2>Hvem står bak</h2>
+      <div class="who"><h2>Hvem står bak</h2>
+        <figure class="vid" id="omVid" hidden><figcaption>Kristoffer Schia · 30 sekunder</figcaption></figure>
+      </div>
       <div>
         <p class="note" style="margin-top:0">Jeg heter Kristoffer Schia. Signalene kommer fra SCHIA-modellen, som jeg har bygget i Fjell Automasjon AS. Jeg følger signalene med egne penger, og på hvert signal ser du om jeg har gått inn selv. Alle resultater vises, også tapene. Hvert signal lagres med dato og klokkeslett.</p>
         <p class="small own-stats" id="ownStats" hidden></p>
@@ -514,6 +531,16 @@ ol.news a:hover .nt{color:var(--gold-l)}
     </div>
   </section>
 
+  <section id="logg" class="seal">
+    <h2>Forseglet logg</h2>
+    <p class="note">Hvert signal forsegles før vi vet hvordan det ender.</p>
+    <div class="card seal-c">
+      <div class="seal-n"><b id="sealOpen">–</b><span>Åpne nå (forseglet)</span></div>
+      <div class="seal-n"><b id="sealRev">–</b><span>Åpnet</span></div>
+      <a class="btn ghost" href="logg.html">Se loggen og sjekk selv</a>
+    </div>
+  </section>
+
   <section id="rekord">
     <h2>Rekorden</h2>
     <p class="note">Hver lukket handel føres her, med utfall og resultat i prosent. Tapene også. <a href="rekord.html">Se hele rekorden</a>.</p>
@@ -574,7 +601,7 @@ ol.news a:hover .nt{color:var(--gold-l)}
   <section class="close">
     <div class="mark" aria-hidden="true">%</div>
     <p class="if-open">Medlemskap fra 1 000 kr i måneden inkl. mva. Du kan si opp når du vil.</p>
-    <a class="btn solid if-open" href="#medlem">Bli medlem</a>
+    <div class="close-acts if-open"><a class="btn solid" href="#medlem">Bli medlem</a><a class="btn ghost trial" href="https://live.schiaprive.com/kode/GRATIS7">Prøv 7 dager gratis – uten kort</a></div>
     <p class="if-full" hidden>Klubben er full. Ventelisten er åpen.</p>
     <a class="btn solid if-full" hidden href="#venteliste" data-wl>Sett deg på ventelisten</a>
   </section>
@@ -584,7 +611,7 @@ ol.news a:hover .nt{color:var(--gold-l)}
   <footer>
     <div class="f1">SCHIA PRIVÉ leveres av Fjell Automasjon AS · Vestmarkveien 112, 1341 Slependen · <a href="https://w2.brreg.no/enhet/sok/detalj.jsp?orgnr=931914170">org.nr 931 914 170 MVA</a> · support@schiaprive.com</div>
     Signalene er generell informasjon om egne handler og ikke personlig investeringsrådgivning. Interessekonflikt: Kristoffer Schia kan ha posisjoner i instrumentene som omtales. Trading innebærer risiko, og du kan tape hele eller deler av beløpet du investerer. Historiske resultater er ingen garanti for fremtiden. Abonnementet fornyes hver måned og kan sies opp når som helst.<br><br>
-    <a href="vilkar.html">Vilkår</a> · <a href="personvern.html">Personvern</a> · <a href="angreskjema.html">Angreskjema</a> · <a href="rekord.html">Rekorden</a> · <a href="https://live.schiaprive.com/login">Logg inn</a>
+    <a href="vilkar.html">Vilkår</a> · <a href="personvern.html">Personvern</a> · <a href="angreskjema.html">Angreskjema</a> · <a href="rekord.html">Rekorden</a> · <a href="logg.html">Forseglet logg</a> · <a href="https://live.schiaprive.com/login">Logg inn</a>
   </footer>
 </div>
 
@@ -613,6 +640,17 @@ function pr(v){v=num(v);if(v==null)return '—';return v.toLocaleString('nb-NO',
 function hm(s){var t=new Date(s);return isNaN(t)?'':t.toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'})}
 function get(path,ms){var c=window.AbortController?new AbortController():null;var to=setTimeout(function(){c&&c.abort()},ms||5000);
   return fetch(API+path,{signal:c?c.signal:undefined,cache:'no-store'}).then(function(r){clearTimeout(to);if(!r.ok)throw r.status;return r.json()})}
+
+// Sealed log counts from /api/logg. If the call fails the dashes stay.
+get('logg',5000).then(function(j){var c=j.counts||{};var o=num(c.open),r=num(c.revealed);
+  if(o!=null)$('sealOpen').textContent=o;if(r!=null)$('sealRev').textContent=r;}).catch(function(){});
+
+// Founder video: the slot stays hidden until media/kristoffer-30s.mp4 exists on the site.
+(function(){var src='media/kristoffer-30s.mp4',box=$('omVid');if(!box)return;
+  fetch(src,{method:'HEAD'}).then(function(r){if(!r.ok||!/video/.test(r.headers.get('content-type')||''))return;
+    var v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=src;
+    v.setAttribute('aria-label','Kristoffer Schia forteller om SCHIA PRIVÉ, 30 sekunder');
+    box.insertBefore(v,box.firstChild);box.hidden=false;}).catch(function(){});})();
 
 // Seats + waitlist. If the call fails, nothing changes: buy buttons stay, no counter is shown.
 get('plasser',4000).then(function(d){

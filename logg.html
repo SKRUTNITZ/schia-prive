@@ -1,0 +1,42 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><title>Forseglet logg – SCHIA PRIVÉ</title><meta name="description" content="Hvert SCHIA PRIVÉ-signal forsegles med et fingeravtrykk i det øyeblikket det publiseres. Etter at handelen er lukket, kan alle sjekke at ingenting er endret i ettertid."><meta name="theme-color" content="#0a0a0a"><style>
+body{background:#0a0a0a;color:#f3f0e9;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Inter",sans-serif;line-height:1.65;margin:0;-webkit-font-smoothing:antialiased}
+.w{max-width:860px;margin:0 auto;padding:0 24px 72px}a{color:#f3f0e9;text-decoration-color:#7d6639;text-underline-offset:3px}
+.top{display:flex;align-items:center;gap:12px;height:68px;border-bottom:1px solid #232220;text-decoration:none;margin-bottom:48px}
+.top img{width:28px;height:28px}.logo{font-family:"Didot","Bodoni 72","Bodoni Moda","Playfair Display",Georgia,serif;font-weight:700;letter-spacing:.32em;font-size:14px;color:#f3f0e9}
+h1{font-family:"Didot","Bodoni 72","Bodoni Moda","Playfair Display",Georgia,serif;font-weight:400;font-size:48px;line-height:1.05;margin:0 0 10px;letter-spacing:-.015em}
+h2{font-size:16px;font-weight:500;margin:34px 0 6px;padding-top:22px;border-top:1px solid #232220;color:#f3f0e9}
+p,li{color:#b3afa6;font-size:15px}ol{padding-left:20px}.m{color:#7c7972;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#232220;border:1px solid #232220;margin:28px 0}.stats div{background:#0a0a0a;padding:16px;text-align:center}.stats b{display:block;font-size:26px;font-weight:400;font-family:"SF Mono",ui-monospace,Menlo,monospace;color:#f3f0e9}.stats span{font-size:12px;color:#7c7972;letter-spacing:.1em;text-transform:uppercase}
+.row{border:1px solid #232220;padding:14px 16px;margin:10px 0}.row .h{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12px;color:#d9c79a;word-break:break-all}
+.tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #363430;padding:1px 8px;margin-right:8px;color:#b3afa6}
+.tag.open{border-color:#7d6639;color:#d9c79a}.tag.rev{border-color:#2f6b4c;color:#4fc985}
+pre{white-space:pre-wrap;word-break:break-all;background:#121110;border:1px solid #232220;padding:10px;font-size:12px;color:#b3afa6;margin:8px 0}
+button{background:none;border:1px solid #7d6639;color:#f3f0e9;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}.ok{color:#4fc985}.bad{color:#e0474c}
+.up{color:#4fc985}.dn{color:#e0474c}</style></head><body><div class="w"><a class="top" href="./"><img src="logo/logo-a-sltp.svg" alt="SCHIA PRIVÉ" width="28" height="28"><span class="logo">SCHIA PRIVÉ</span></a>
+<h1>Forseglet logg</h1><p>Hvert signal forsegles i det øyeblikket det går live. Da vet ingen hvordan det ender. Etter at handelen er lukket, åpnes forseglingen, og du kan sjekke selv at ingenting er endret i ettertid.</p>
+<div class="stats"><div><b id="cO">–</b><span>åpne nå</span></div><div><b id="cW">–</b><span>lukket, åpnes snart</span></div><div><b id="cR">–</b><span>åpnet</span></div></div>
+<h2>Slik virker det</h2>
+<ol><li><b>Signalet går live.</b> Inngang, SL og TP pakkes sammen med en tilfeldig nøkkel (salt) og blir til et fingeravtrykk (SHA-256). Fingeravtrykket vises her med en gang, og medlemmene får det i varselet.</li>
+<li><b>Handelen lukkes.</b> Fingeravtrykket står fast. Det kan ikke endres uten at det synes.</li>
+<li><b>Forseglingen åpnes</b> <span id="dd">3</span> dager etter lukking, samme dag som handelen kommer i <a href="rekord.html">rekorden</a>. Du ser hele signalet og nøkkelen, og trykker «Sjekk selv». Nettleseren din regner ut avtrykket på nytt.</li></ol>
+<p class="m">Vil du sjekke uten oss? Kopier salt og innhold og kjør i Terminal: <code>printf '%s' 'SALT+INNHOLD' | shasum -a 256</code></p>
+<h2>Alle forseglinger</h2><div id="rows"><p class="m">Henter …</p></div>
+<p class="m">Tap vises akkurat som gevinster. Ingen signaler fjernes. Tidspunkt er norsk tid.</p>
+<p>Historiske resultater er ingen garanti for fremtidig avkastning. Du kan tape hele innskuddet. Dette er ikke personlig investeringsrådgivning.</p><p class="m" style="margin-top:40px">SCHIA PRIVÉ leveres av Fjell Automasjon AS · Vestmarkveien 112, 1341 Slependen · <a href="https://w2.brreg.no/enhet/sok/detalj.jsp?orgnr=931914170">org.nr 931 914 170 MVA</a> · <a href="rekord.html">Rekorden</a> · <a href="./">Til forsiden</a></p></div><script>
+(function(){function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function d(s){var t=new Date(s);return isNaN(t)?'':t.toLocaleString('nb-NO',{timeZone:'Europe/Oslo',day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function n(v){return typeof v==='number'?(v>=0?'+':'−')+Math.abs(v).toFixed(1).replace('.',','):'–'}
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+var $=function(i){return document.getElementById(i)};
+fetch('https://live.schiaprive.com/api/logg',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+var c=j.counts||{};$('cO').textContent=c.open||0;$('cW').textContent=c.closed_waiting||0;$('cR').textContent=c.revealed||0;$('dd').textContent=j.delay_days||3;
+var rs=j.rows||[];if(!rs.length){$('rows').innerHTML='<p class="m">Ingen signaler er forseglet ennå. Det første vises her i det øyeblikket det går live.</p>';return}
+$('rows').innerHTML=rs.map(function(r,i){var top='<div><span class="tag '+(r.state==='open'?'open':r.state==='revealed'?'rev':'')+'">'+(r.state==='open'?'Åpen':r.state==='revealed'?'Åpnet':'Lukket, åpnes snart')+'</span><span class="m">Forseglet '+e(d(r.sealed))+'</span></div><div class="h">'+e(r.hash)+'</div>';
+if(r.state!=='revealed')return '<div class="row">'+top+'</div>';var p={};try{p=JSON.parse(r.payload)}catch(x){}var res=r.result||{},cl=typeof res.pct==='number'&&res.pct>=0?'up':'dn';
+return '<div class="row">'+top+'<p><b>'+e(p.name||p.market)+'</b> '+e(p.side)+' · '+e(p.tf)+' · inngang '+e(p.entry)+' · SL '+e(p.sl)+' · TP '+e((p.tp||[]).join(' / '))+'<br>'+e(res.result)+' · <span class="'+cl+'">'+n(res.pct)+' % · '+n(res.r)+'R</span> · lukket '+e(d(res.closed))+'</p><pre>salt: '+e(r.salt)+'\ninnhold: '+e(r.payload)+'</pre><button data-i="'+i+'">Sjekk selv</button> <span id="v'+i+'"></span></div>'}).join('');
+document.querySelectorAll('button[data-i]').forEach(function(b){b.addEventListener('click',function(){var r=rs[+b.dataset.i],out=$('v'+b.dataset.i);
+crypto.subtle.digest('SHA-256',new TextEncoder().encode(r.salt+r.payload)).then(function(h){var ok=hex(h)===r.hash;out.className=ok?'ok':'bad';out.textContent=ok?'Stemmer. Signalet er ikke endret etter at det ble forseglet.':'Stemmer ikke.'})})})
+}).catch(function(){$('rows').innerHTML='<p class="m">Fikk ikke hentet loggen akkurat nå. Prøv igjen om litt.</p>'})})();
+</script><script>try{var q=new URLSearchParams(location.search).get('utm_source')||'';fetch('https://live.schiaprive.com/api/besok?p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(document.referrer)+'&u='+encodeURIComponent(q),{keepalive:true}).catch(function(){})}catch(e){}</script>
+</body></html>
